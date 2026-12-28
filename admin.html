@@ -1,0 +1,22 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TurboShield admin</title>
+<style>body{font:16px sans-serif;max-width:420px;margin:auto;padding:16px}
+input,button{display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:12px}
+button{background:#bb3a12;color:#fff;border:0;border-radius:8px}</style>
+<input id="key" type="password" placeholder="Admin key">
+<h3>Account</h3><input id="username" placeholder="Username"><input id="password" placeholder="Password">
+<input id="hours" type="number" placeholder="Hours (24 = 1 day, 720 = 30 days)">
+<button onclick="send('accounts','username','password','hours')">Create account</button>
+<button onclick="send('reset-device','username')">Reset device for username</button>
+<h3>Server</h3><input id="name" placeholder="Server name"><input id="link" placeholder="vless:// or vmess:// link">
+<button onclick="send('servers','name','link')">Add server</button><p id="out"></p>
+<script>
+const $=id=>document.getElementById(id)
+async function send(path,...ids){
+  try{const r=await fetch('/api/admin/'+path,{method:'POST',
+    headers:{'content-type':'application/json','x-admin-key':$('key').value},
+    body:JSON.stringify(Object.fromEntries(ids.map(i=>[i,$(i).value])))})
+    const j=await r.json();$('out').textContent=j.error||'Done'}
+  catch{$('out').textContent='Could not reach the server'}
+}
+</script>
