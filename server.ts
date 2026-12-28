@@ -2,7 +2,9 @@ import express, { Request, Response, NextFunction } from "express";
 import { Pool } from "pg";
 import { randomBytes, scryptSync, timingSafeEqual } from "crypto";
 
-const { DATABASE_URL, ADMIN_KEY, PORT = "3000" } = process.env;
+const DATABASE_URL = "postgresql://postgres:QDTTLvzExlydOeQictQBTkmJpCLWZTSB@postgres.railway.internal:5432/railway";
+const ADMIN_KEY = "kelvin##??256";
+const PORT = process.env.PORT || "3000";
 if (!DATABASE_URL || !ADMIN_KEY) throw new Error("Set DATABASE_URL and ADMIN_KEY");
 const db = new Pool({ connectionString: DATABASE_URL });
 const app = express();
